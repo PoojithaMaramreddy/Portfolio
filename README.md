@@ -1,7 +1,5 @@
 # Poojitha Maramreddy - Personal Portfolio Website
 
-![Poojitha Maramreddy Portfolio](public/file.svg)
-
 An ultra-sleek, premium personal portfolio website designed for **Poojitha Maramreddy**, Data Analyst | Data Scientist | Python Developer | AI & Machine Learning Enthusiast. Inspired by modern SaaS design principles from Apple, Vercel, Linear, Stripe, and Notion.
 
 ## 🌟 Candidate Overview

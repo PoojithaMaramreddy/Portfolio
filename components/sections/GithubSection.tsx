@@ -209,68 +209,6 @@ export function GithubSection() {
             </div>
           </SpotlightCard>
         </motion.div>
-
-        {/* Pinned Repositories Grid */}
-        <div className="space-y-4">
-          <h4 className="text-lg font-bold text-white flex items-center gap-2">
-            <Github className="w-5 h-5 text-purple-400" /> Pinned Repositories
-          </h4>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {GITHUB_STATS.pinnedRepos.map((repo, idx) => (
-              <motion.div
-                key={repo.name}
-                initial={{ opacity: 0, y: 15 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: idx * 0.1 }}
-              >
-                <SpotlightCard className="h-full p-6 bg-gray-900/50 hover:bg-gray-900/90 border-gray-800 hover:border-purple-500/40 flex flex-col justify-between group">
-                  <div className="space-y-3">
-                    <div className="flex items-start justify-between gap-2">
-                      <a
-                        href={repo.url}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="font-bold text-base text-white group-hover:text-purple-300 transition-colors flex items-center gap-1.5"
-                      >
-                        <span>{repo.name}</span>
-                        <ExternalLink className="w-3.5 h-3.5 opacity-0 group-hover:opacity-100 transition-opacity text-purple-400" />
-                      </a>
-                      <span className="px-2 py-0.5 text-[10px] font-mono rounded bg-gray-800 text-gray-300 border border-gray-700">
-                        {repo.language}
-                      </span>
-                    </div>
-
-                    <p className="text-xs text-gray-400 leading-relaxed">{repo.description}</p>
-
-                    <div className="flex flex-wrap gap-1.5">
-                      {repo.topics.map((topic) => (
-                        <span
-                          key={topic}
-                          className="px-2 py-0.5 text-[10px] font-mono rounded bg-purple-950/40 border border-purple-800/40 text-purple-300"
-                        >
-                          #{topic}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="mt-4 pt-3 border-t border-gray-800/60 flex items-center justify-between text-xs text-gray-500 font-mono">
-                    <div className="flex items-center gap-4">
-                      <span className="flex items-center gap-1 hover:text-amber-400">
-                        <Star className="w-3.5 h-3.5 text-amber-400" /> {repo.stars}
-                      </span>
-                      <span className="flex items-center gap-1 hover:text-purple-400">
-                        <GitFork className="w-3.5 h-3.5 text-purple-400" /> {repo.forks}
-                      </span>
-                    </div>
-                    <span>Updated {repo.updatedAt}</span>
-                  </div>
-                </SpotlightCard>
-              </motion.div>
-            ))}
-          </div>
-        </div>
       </div>
     </section>
   );

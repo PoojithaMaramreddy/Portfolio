@@ -8,7 +8,7 @@ export const SITE_CONFIG = {
   ogImage: '/og-image.png',
   location: 'Hyderabad, India',
   email: 'poojithamaramreddy@gmail.com',
-  phone: '+91 8019041046',
+  phone: '+91 7569289059',
   links: {
     github: 'https://github.com/PoojithaMaramreddy',
     linkedin: 'https://www.linkedin.com/in/poojitha-maramreddy-03b024300',

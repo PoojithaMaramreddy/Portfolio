@@ -7,7 +7,7 @@ An ultra-sleek, premium personal portfolio website designed for **Poojitha Maram
 - **Name:** Poojitha Maramreddy
 - **Role:** Data Analyst | Data Scientist | Python Developer | AI & Machine Learning Enthusiast
 - **Location:** Hyderabad, India
-- **Phone:** +91 8019041046
+- **Phone:** +91 7569289059
 - **Email:** poojithamaramreddy@gmail.com
 - **LinkedIn:** [linkedin.com/in/poojitha-maramreddy-03b024300](https://www.linkedin.com/in/poojitha-maramreddy-03b024300)
 - **GitHub:** [github.com/PoojithaMaramreddy](https://github.com/PoojithaMaramreddy)

@@ -147,9 +147,9 @@ export const SidebarNav: React.FC<SidebarNavProps> = ({
 
                 {/* Lock or Check status for fundamentals */}
                 {!allFundamentalsDone ? (
-                  <Lock className={`w-3 h-3 ${isActive ? 'text-white/80' : 'text-amber-400/80'}`} title="Fundamentals pending" />
+                  <span title="Fundamentals pending"><Lock className={`w-3 h-3 ${isActive ? 'text-white/80' : 'text-amber-400/80'}`} /></span>
                 ) : (
-                  <CheckCircle2 className={`w-3 h-3 ${isActive ? 'text-white' : 'text-emerald-400'}`} title="Fundamentals complete" />
+                  <span title="Fundamentals complete"><CheckCircle2 className={`w-3 h-3 ${isActive ? 'text-white' : 'text-emerald-400'}`} /></span>
                 )}
               </div>
             </button>

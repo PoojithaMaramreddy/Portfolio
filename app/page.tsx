@@ -1,153 +1,123 @@
 'use client';
 
-import React, { useState } from 'react';
-import { useDSAProgress } from '@/hooks/useDSAProgress';
-import { TOPICS } from '@/data/dsaData';
-import { Header } from '@/components/dsa/Header';
-import { Dashboard } from '@/components/dsa/Dashboard';
-import { SidebarNav } from '@/components/dsa/SidebarNav';
-import { TopicView } from '@/components/dsa/TopicView';
-import { ProblemNotesModal } from '@/components/dsa/ProblemNotesModal';
-import { FilterOptions, Problem } from '@/types/dsa';
-import { Sparkles, BookOpen } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Navbar } from '@/components/sections/Navbar';
+import { Hero } from '@/components/sections/Hero';
+import { About } from '@/components/sections/About';
+import { Skills } from '@/components/sections/Skills';
+import { Projects } from '@/components/sections/Projects';
+import { Education } from '@/components/sections/Education';
+import { Certifications } from '@/components/sections/Certifications';
+import { Achievements } from '@/components/sections/Achievements';
+import { GithubSection } from '@/components/sections/GithubSection';
+import { Contact } from '@/components/sections/Contact';
+import { Footer } from '@/components/sections/Footer';
+import { ResumeModal } from '@/components/sections/ResumeModal';
+import { CaseStudyModal } from '@/components/sections/CaseStudyModal';
+import { ToastContainer } from '@/components/ui/ToastContainer';
+import { ParticleBackground } from '@/components/ui/ParticleBackground';
+import { useToast } from '@/hooks/useToast';
+import { PROJECTS_DATA } from '@/data/portfolio';
+import { Project } from '@/types/portfolio';
 
 export default function Home() {
-  const {
-    progress,
-    isLoaded,
-    toggleFundamental,
-    toggleProblemCompleted,
-    setProblemStatus,
-    incrementRevision,
-    toggleFavorite,
-    saveProblemNotes,
-    setCurrentTopicId,
-    setCurrentPatternId,
-    setCurrentGoal,
-    resetProgress,
-    exportData,
-    importData,
-    stats,
-  } = useDSAProgress();
+  const [isResumeOpen, setIsResumeOpen] = useState(false);
+  const [selectedCaseStudy, setSelectedCaseStudy] = useState<Project | null>(null);
+  const { toasts, showToast, removeToast } = useToast();
+  const [isLoading, setIsLoading] = useState(true);
 
-  const [activeTab, setActiveTab] = useState<'dashboard' | 'roadmap'>('roadmap');
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [activeNotesProblem, setActiveNotesProblem] = useState<Problem | null>(null);
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setIsLoading(false);
+    }, 800);
+    return () => clearTimeout(timer);
+  }, []);
 
-  const [filterOptions, setFilterOptions] = useState<FilterOptions>({
-    search: '',
-    difficulty: 'All',
-    status: 'All',
-    onlyFavorites: false,
-    onlyRevisionNeeded: false,
-    topicId: 'All',
-  });
-
-  const handleUpdateFilter = (updated: Partial<FilterOptions>) => {
-    setFilterOptions((prev) => ({ ...prev, ...updated }));
+  const handleOpenCaseStudy = (projectId: string) => {
+    const foundProject = PROJECTS_DATA.find((p) => p.id === projectId);
+    if (foundProject && foundProject.caseStudy) {
+      setSelectedCaseStudy(foundProject);
+    } else {
+      showToast('Case Study Unavailable', 'Full case study document is currently being compiled.', 'info');
+    }
   };
 
-  const currentTopic = TOPICS.find((t) => t.id === progress.currentTopicId) || TOPICS[0];
-
-  if (!isLoaded) {
+  if (isLoading) {
     return (
       <div className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-gray-950 text-white">
-        <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-purple-600 via-indigo-500 to-cyan-400 p-0.5 animate-bounce">
-          <div className="w-full h-full bg-gray-950 rounded-[14px] flex items-center justify-center font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-300 text-xl">
-            DSA
+        <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-purple-600 via-indigo-500 to-cyan-400 p-0.5 animate-bounce shadow-xl shadow-purple-500/20">
+          <div className="w-full h-full bg-gray-950 rounded-[14px] flex items-center justify-center font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-cyan-300 text-xl font-mono">
+            PM
           </div>
         </div>
-        <p className="mt-4 text-xs font-mono text-purple-400 flex items-center gap-2">
-          <Sparkles className="w-4 h-4 animate-spin" />
-          Loading DSA Mastery Engine...
+        <p className="mt-4 text-xs font-mono text-purple-400 tracking-widest uppercase">
+          Loading Portfolio...
         </p>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-gray-950 text-gray-100 font-sans selection:bg-purple-500 selection:text-white relative">
-      {/* Background Glow Elements */}
-      <div className="fixed top-0 left-1/4 w-96 h-96 bg-purple-600/10 rounded-full blur-[120px] pointer-events-none" />
-      <div className="fixed bottom-0 right-1/4 w-96 h-96 bg-indigo-600/10 rounded-full blur-[120px] pointer-events-none" />
+    <div className="min-h-screen bg-gray-950 text-gray-100 font-sans selection:bg-purple-500 selection:text-white relative overflow-x-hidden">
+      {/* Background Particle Mesh Canvas */}
+      <ParticleBackground />
 
-      {/* Main Top Header */}
-      <Header
-        filterOptions={filterOptions}
-        onUpdateFilter={handleUpdateFilter}
-        activeTab={activeTab}
-        onTabChange={setActiveTab}
-        onExport={exportData}
-        onImport={importData}
-        onReset={resetProgress}
-        onToggleMobileMenu={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-        isMobileMenuOpen={isMobileMenuOpen}
-        solvedCount={stats.solvedProblemsCount}
-        totalCount={stats.totalProblemsCount}
+      {/* Ambient Glow Orbs */}
+      <div className="fixed top-0 left-1/4 w-[500px] h-[500px] bg-purple-600/10 rounded-full blur-[140px] pointer-events-none z-0" />
+      <div className="fixed bottom-0 right-1/4 w-[500px] h-[500px] bg-indigo-600/10 rounded-full blur-[140px] pointer-events-none z-0" />
+
+      {/* Top Navbar */}
+      <Navbar onOpenResume={() => setIsResumeOpen(true)} />
+
+      {/* Hero Section */}
+      <Hero
+        onOpenResume={() => setIsResumeOpen(true)}
+        onShowToast={showToast}
       />
 
-      {/* Mobile Sidebar Overlay Backdrop */}
-      {isMobileMenuOpen && (
-        <div
-          onClick={() => setIsMobileMenuOpen(false)}
-          className="fixed inset-0 z-30 bg-black/60 backdrop-blur-sm lg:hidden"
-        />
-      )}
+      {/* About Candidate Section */}
+      <About />
 
-      {/* Main Container */}
-      <div className="max-w-7xl mx-auto flex items-start">
-        {/* Topic Navigation Sidebar */}
-        <SidebarNav
-          currentTopicId={progress.currentTopicId}
-          onSelectTopic={(topicId) => {
-            setCurrentTopicId(topicId);
-            setActiveTab('roadmap');
-          }}
-          completedFundamentals={progress.completedFundamentals}
-          problemProgress={progress.problemProgress}
-          isOpenMobile={isMobileMenuOpen}
-          onCloseMobile={() => setIsMobileMenuOpen(false)}
-        />
+      {/* Categorized Skills Ecosystem */}
+      <Skills />
 
-        {/* Main Content Area */}
-        <main className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8">
-          {activeTab === 'dashboard' ? (
-            <Dashboard
-              progress={progress}
-              stats={stats}
-              onUpdateGoal={setCurrentGoal}
-              onSelectTopic={(topicId) => {
-                setCurrentTopicId(topicId);
-                setActiveTab('roadmap');
-              }}
-            />
-          ) : (
-            <TopicView
-              topic={currentTopic}
-              completedFundamentals={progress.completedFundamentals}
-              problemProgress={progress.problemProgress}
-              filterOptions={filterOptions}
-              onToggleFundamental={toggleFundamental}
-              onToggleProblemCompleted={toggleProblemCompleted}
-              onSetStatus={setProblemStatus}
-              onIncrementRevision={incrementRevision}
-              onToggleFavorite={toggleFavorite}
-              onOpenNotes={(problem) => setActiveNotesProblem(problem)}
-            />
-          )}
-        </main>
-      </div>
+      {/* Featured Data Science & ML Projects */}
+      <Projects />
 
-      {/* Problem Notes Drawer / Modal */}
-      <ProblemNotesModal
-        problem={activeNotesProblem}
-        progress={activeNotesProblem ? progress.problemProgress[activeNotesProblem.id] : undefined}
-        isOpen={Boolean(activeNotesProblem)}
-        onClose={() => setActiveNotesProblem(null)}
-        onSaveNotes={saveProblemNotes}
-        onToggleFavorite={toggleFavorite}
-        onIncrementRevision={incrementRevision}
+      {/* Education Timeline */}
+      <Education />
+
+      {/* HackerRank & Professional Certifications */}
+      <Certifications />
+
+      {/* Quantifiable Metrics & Achievements */}
+      <Achievements />
+
+      {/* Open Source GitHub Activity */}
+      <GithubSection />
+
+      {/* Contact Form & Information */}
+      <Contact onShowToast={showToast} />
+
+      {/* Website Footer */}
+      <Footer />
+
+      {/* ATS Printable Resume Modal */}
+      <ResumeModal
+        isOpen={isResumeOpen}
+        onClose={() => setIsResumeOpen(false)}
+        onShowToast={showToast}
       />
+
+      {/* Project Case Study Deep Dive Modal */}
+      <CaseStudyModal
+        project={selectedCaseStudy}
+        onClose={() => setSelectedCaseStudy(null)}
+      />
+
+      {/* Global Toast Notifications Container */}
+      <ToastContainer toasts={toasts} onRemove={removeToast} />
     </div>
   );
 }
